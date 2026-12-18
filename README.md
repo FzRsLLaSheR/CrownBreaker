@@ -17,7 +17,7 @@ Made by FzRsLLaSheR.
 - **Tier 0 exposure.** It works out which objects are Tier 0: domain controllers, privileged groups and their members, PKI, the Entra Connect server and accounts, and so on. Then it finds every relationship that enters Tier 0 from outside it: ACLs, group memberships, GPOs, delegation, certificate templates, sessions, local admin rights.
 - **Attack paths.** For every account or group with a way in, it finds the cheapest path to Tier 0, step by step, with the evidence behind each step (the ACE, the GPO setting, the session, the delegation).
 - **Remediation plan.** It computes the smallest set of relationships to remove so that no account outside Tier 0 can reach it. For each fix it shows the routes it breaks and a PowerShell command to start from. Fixes are ordered by how many exposed accounts they protect.
-- **Indicators.** 85 checks on accounts, Kerberos, delegation and ACLs, Group Policy, Certificate Services (ESC1 to ESC10) and domain controllers. Each has a severity, the affected objects and how to fix it. Objects that sit on a path to Tier 0 weigh more in the score.
+- **Indicators.** 85 checks on accounts, Kerberos, delegation and ACLs, Group Policy, Certificate Services (ESC1, ESC3 to ESC10, ESC13, ESC15) and domain controllers. Each has a severity, the affected objects and how to fix it. Objects that sit on a path to Tier 0 weigh more in the score.
 - **Scores.**
   - A score from 0 to 100 and a risk level for the domain.
   - Ratings by area: Tier 0 exposure, Account security, Kerberos, Delegation and ACLs, AD infrastructure, Group Policy, Certificate Services.
